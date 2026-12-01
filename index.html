@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot Controller</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOGIN PAGE -->
+    <div class="login-container" id="loginPage">
+        <div class="login-card">
+            <h1>Welcome Back</h1>
+            <p>Robot Bluetooth Controller</p>
+
+            <form id="loginForm">
+                <label>Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter username"
+                    required
+                >
+
+                <label>Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter password"
+                    required
+                >
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p class="login-hint">
+                Demo account: daffa / azka / malik<br>
+                Password: 12345
+            </p>
+
+            <p id="loginMessage"></p>
+        </div>
+    </div>
+
+    <!-- ROBOT DASHBOARD -->
+    <div id="controllerPage" hidden>
+
+        <!-- HEADER -->
+        <header class="topbar">
+            <div class="brand">
+                <h2>ROBOT CONTROLLER</h2>
+                <p>Transporter System</p>
+            </div>
+
+            <button id="logoutBtn" class="logout-btn">
+                Logout
+            </button>
+        </header>
+
+        <!-- MAIN DASHBOARD -->
+        <main class="dashboard">
+
+            <!-- LEFT: MOVEMENT -->
+            <section class="panel movement-panel">
+
+                <div class="panel-heading">
+                    <h3>Movement</h3>
+                    <p>Control robot direction</p>
+                </div>
+
+                <div class="movement-grid">
+                    <div></div>
+
+                    <button class="control-btn" data-command="F">
+                        Forward
+                    </button>
+
+                    <div></div>
+
+                    <button class="control-btn" data-command="L">
+                        Left
+                    </button>
+
+                    <div class="center-control">
+                        MOVE
+                    </div>
+
+                    <button class="control-btn" data-command="R">
+                        Right
+                    </button>
+
+                    <div></div>
+
+                    <button class="control-btn" data-command="B">
+                        Backward
+                    </button>
+
+                    <div></div>
+                </div>
+
+                <p class="movement-note">
+                    Connect your robot before moving
+                </p>
+
+            </section>
+
+            <!-- CENTER: ROBOT STATUS -->
+            <section class="panel status-panel">
+
+                <div class="panel-heading">
+                    <h3>Robot Status</h3>
+                    <p>Transporter monitoring system</p>
+                </div>
+
+                <div class="robot-visual">
+                    <div class="robot-circle">
+                        <div class="robot-symbol">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="status-information">
+
+                    <div class="status-item">
+                        <span>Connection</span>
+
+                        <strong
+                            id="connectionStatus"
+                            class="status"
+                        >
+                            Disconnected
+                        </strong>
+                    </div>
+
+                    <div class="status-item">
+                        <span>Last Command</span>
+
+                        <strong id="lastCommand">
+                            Waiting...
+                        </strong>
+                    </div>
+
+                </div>
+
+                <div class="status-footer">
+                    <span class="status-dot"></span>
+                    Robot Transporter System
+                </div>
+
+            </section>
+
+            <!-- RIGHT: STOP AND BLUETOOTH -->
+            <section class="right-panel">
+
+                <!-- EMERGENCY STOP -->
+                <div class="panel emergency-panel">
+
+                    <div class="panel-heading">
+                        <h3>Emergency Stop</h3>
+                        <p>Stop all robot movement</p>
+                    </div>
+
+                    <button
+                        class="stop-btn"
+                        data-command="S"
+                    >
+                        STOP ROBOT
+                    </button>
+
+                </div>
+
+                <!-- BLUETOOTH -->
+                <div class="panel bluetooth-panel">
+
+                    <div class="panel-heading">
+                        <h3>Bluetooth</h3>
+                        <p>Connect your robot device</p>
+                    </div>
+
+                    <button
+                        id="connectBtn"
+                        class="connect-btn"
+                    >
+                        Connect Bluetooth
+                    </button>
+
+                    <button
+                        id="disconnectBtn"
+                        class="disconnect-btn"
+                        disabled
+                    >
+                        Disconnect
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
