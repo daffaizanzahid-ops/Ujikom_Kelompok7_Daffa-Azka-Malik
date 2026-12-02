@@ -104,11 +104,21 @@ function updateConnectionStatus(connected) {
     }
 }
 
+function handleBluetoothDisconnect() {
+    updateConnectionStatus(false);
+}
+
 
 /* BLUETOOTH CONNECT */
 
 connectBtn.addEventListener("click", async function() {
     try {
+        if (!window.isSecureContext) {
+            throw new Error(
+                "Bluetooth requires HTTPS or localhost. Open this site using Live Server or a secure URL."
+            );
+        }
+
         if (!navigator.bluetooth) {
             throw new Error(
                 "Web Bluetooth is not supported in this browser"
@@ -116,21 +126,21 @@ connectBtn.addEventListener("click", async function() {
         }
 
         statusText.textContent = "Connecting...";
+        connectBtn.disabled = true;
 
         bluetoothDevice =
             await navigator.bluetooth.requestDevice({
-                filters: [
-                    {
-                        services: [UART_SERVICE]
-                    }
-                ]
+                acceptAllDevices: true,
+                optionalServices: [UART_SERVICE]
             });
 
+        bluetoothDevice.removeEventListener(
+            "gattserverdisconnected",
+            handleBluetoothDisconnect
+        );
         bluetoothDevice.addEventListener(
             "gattserverdisconnected",
-            function() {
-                updateConnectionStatus(false);
-            }
+            handleBluetoothDisconnect
         );
 
         const server =
@@ -185,11 +195,11 @@ async function sendCommand(command) {
         await bluetoothCharacteristic.writeValue(data);
 
         const commandNames = {
-            F: "Forward",
-            B: "Backward",
-            L: "Left",
-            R: "Right",
-            S: "STOP"
+            up: "Forward",
+            down: "Backward",
+            left: "Left",
+            right: "Right",
+            stop: "STOP"
         };
 
         lastCommandText.textContent =
